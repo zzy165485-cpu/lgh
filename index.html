@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jensen Huang | NVIDIA Founder & CEO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --accent: #76b900;
+            --accent-dim: #5a8f00;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --text-tertiary: #555555;
+            --border: #222222;
+            --font-display: 'Instrument Serif', serif;
+            --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, var(--bg-primary) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(118, 185, 0, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(118, 185, 0, 0.08), transparent);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 400;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-title .accent {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 1s ease 0.2s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 1s ease 0.4s forwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            border-color: var(--accent-dim);
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--text-tertiary), transparent);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        section {
+            padding: 8rem 4rem;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--accent) 0%, transparent 50%);
+            opacity: 0.1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: filter 0.5s ease;
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%);
+        }
+
+        .about-text h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .journey {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translateX(-3.5px);
+        }
+
+        .timeline-year {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            max-width: 500px;
+        }
+
+        .philosophy {
+            background: var(--bg-secondary);
+        }
+
+        .philosophy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            top: -0.5em;
+            left: -0.5em;
+            font-size: 4em;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: var(--font-display);
+        }
+
+        .quote-author {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .visions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .vision-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .vision-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .vision-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .vision-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .vision-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .vision-desc {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            padding: 4rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            color: var(--text-tertiary);
+            font-size: 0.75rem;
+        }
+
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 2rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.4rem 0.8rem;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .lang-btn:first-child {
+            border-radius: 4px 0 0 4px;
+        }
+
+        .lang-btn:last-child {
+            border-radius: 0 4px 4px 0;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        [data-lang="zh"] {
+            display: none;
+        }
+
+        body.lang-zh [data-lang="en"] {
+            display: none;
+        }
+
+        body.lang-zh [data-lang="zh"] {
+            display: block;
+        }
+
+        body.lang-zh .hero-title,
+        body.lang-zh .section-title,
+        body.lang-zh .about-text h3,
+        body.lang-zh .timeline-title,
+        body.lang-zh .vision-title {
+            font-family: 'Noto Serif SC', var(--font-display);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .hero {
+                padding: 6rem 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .visions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <nav>
+        <div class="logo">Jensen<span>.</span></div>
+        <div style="display: flex; align-items: center;">
+            <ul class="nav-links">
+                <li><a href="#about" data-lang="en">About</a><a href="#about" data-lang="zh">关于</a></li>
+                <li><a href="#journey" data-lang="en">Journey</a><a href="#journey" data-lang="zh">历程</a></li>
+                <li><a href="#vision" data-lang="en">Vision</a><a href="#vision" data-lang="zh">愿景</a></li>
+                <li><a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="zh">联系</a></li>
+            </ul>
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-target-lang="en">EN</button>
+                <button class="lang-btn" data-target-lang="zh">中</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="accent" data-lang="en">Jensen</span><span class="accent" data-lang="zh">黄仁勋</span>
+                Huang<br>
+                <span data-lang="en">Co-Founder & CEO</span><span data-lang="zh">英伟达联合创始人兼CEO</span>
+            </h1>
+            <p class="hero-subtitle" data-lang="en">
+                Leading the AI revolution as the visionary force behind NVIDIA,
+                shaping the future of computing one GPU at a time.
+            </p>
+            <p class="hero-subtitle" data-lang="zh">
+                作为英伟达的远见者，引领AI革命，
+                用GPU一步一步塑造计算的未来。
+            </p>
+            <div class="hero-cta">
+                <a href="#about" class="btn btn-primary" data-lang="en">Discover More</a>
+                <a href="#about" class="btn btn-primary" data-lang="zh">了解更多</a>
+                <a href="#vision" class="btn" data-lang="en">My Vision</a>
+                <a href="#vision" class="btn" data-lang="zh">我的愿景</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" data-lang="en">Scroll</div>
+        <div class="scroll-indicator" data-lang="zh">向下滚动</div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-grid">
+            <div class="about-image">
+                <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                    <defs>
+                        <linearGradient id="imgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#76b900;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:0" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="533" fill="#1a1a1a" />
+                    <rect width="400" height="533" fill="url(#imgGrad)" />
+                    <circle cx="200" cy="200" r="80" fill="#222" />
+                    <circle cx="200" cy="200" r="60" stroke="#76b900" stroke-width="2" fill="none" />
+                    <rect x="100" y="320" width="200" height="150" rx="5" fill="#222" />
+                    <text x="200" y="400" text-anchor="middle" fill="#76b900" font-family="Space Grotesk"
+                        font-size="14">NVIDIA</text>
+                    <text x="200" y="420" text-anchor="middle" fill="#555" font-family="Space Grotesk"
+                        font-size="10">FOUNDER</text>
+                </svg>
+            </div>
+            <div class="about-text">
+                <div class="section-label" data-lang="en">About Me</div>
+                <div class="section-label" data-lang="zh">关于我</div>
+                <h3 data-lang="en">The Architect of the AI Era</h3>
+                <h3 data-lang="zh">AI时代的架构师</h3>
+                <p data-lang="en">
+                    Jensen Huang has spent over three decades at the intersection of technology and imagination.
+                    As the co-founder and CEO of NVIDIA, he has transformed the company from a graphics chip
+                    maker into the driving force behind the AI revolution.
+                </p>
+                <p data-lang="zh">
+                    黄仁勋在科技与想象的交汇处深耕三十余年。作为英伟达的联合创始人兼CEO，他将公司从一家图形芯片制造商转变为AI革命的推动力量。
+                </p>
+                <p data-lang="en">
+                    Born in Taiwan and raised in the United States, Jensen's journey reflects the power of
+                    perseverance and visionary thinking. His belief in the transformative potential of
+                    GPU computing long before it became mainstream has reshaped industries from gaming
+                    to autonomous vehicles, from healthcare to climate research.
+                </p>
+                <p data-lang="zh">
+                    出生于台湾，在美国长大，黄仁勋的历程诠释了坚持与远见的力量。早在GPU计算成为主流之前，他就坚信其变革潜力，并因此重塑了从游戏到自动驾驶、从医疗到气候研究的各个行业。
+                </p>
+                <p data-lang="en">
+                    Today, he leads NVIDIA with the same conviction that has defined his career:
+                    that the intersection of graphics, AI, and computing will unlock humanity's potential.
+                </p>
+                <p data-lang="zh">
+                    今天，他以同样的信念领导着英伟达：图形、AI与计算的交汇将释放人类的全部潜能。
+                </p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label" data-lang="en">Years at NVIDIA</div>
+                        <div class="stat-label" data-lang="zh">英伟达工作年限</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1993</div>
+                        <div class="stat-label" data-lang="en">Year Founded</div>
+                        <div class="stat-label" data-lang="zh">创立年份</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$2T+</div>
+                        <div class="stat-label" data-lang="en">Market Cap</div>
+                        <div class="stat-label" data-lang="zh">市值</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey" class="journey">
+        <div class="section-header">
+            <div class="section-label" data-lang="en">The Journey</div>
+            <div class="section-label" data-lang="zh">人生历程</div>
+            <h2 class="section-title" data-lang="en">Three Decades of Vision</h2>
+            <h2 class="section-title" data-lang="zh">三十年的远见</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1963</div>
+                <h4 class="timeline-title" data-lang="en">Born in Tainan, Taiwan</h4>
+                <h4 class="timeline-title" data-lang="zh">出生于台南</h4>
+                <p class="timeline-desc" data-lang="en">Arrived in the United States as a child, developing the
+                    resilience and adaptability that would define his leadership style.</p>
+                <p class="timeline-desc" data-lang="zh">幼年移居美国，培养了将成为其领导风格特征的坚韧与适应能力。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1984</div>
+                <h4 class="timeline-title" data-lang="en">Bachelor's Degree, Oregon State University</h4>
+                <h4 class="timeline-title" data-lang="zh">俄勒冈州立大学电气工程学士</h4>
+                <p class="timeline-desc" data-lang="en">Graduated with highest honors in Electrical Engineering, setting
+                    the stage for a career that would reshape technology.</p>
+                <p class="timeline-desc" data-lang="zh">以最高荣誉毕业于电气工程专业，开启了将重塑科技行业的职业生涯。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1993</div>
+                <h4 class="timeline-title" data-lang="en">Co-Founds NVIDIA with Chris Malachowsky</h4>
+                <h4 class="timeline-title" data-lang="zh">与Chris Malachowsky共同创立英伟达</h4>
+                <p class="timeline-desc" data-lang="en">With $40,000 in capital and a bold vision, Jensen embarked on a
+                    mission to bring 3D graphics to the mainstream market.</p>
+                <p class="timeline-desc" data-lang="zh">带着4万美元的资本和宏大的愿景，黄仁勋开始了一项将3D图形带入主流市场的使命。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <h4 class="timeline-title" data-lang="en">NVIDIA Goes Public</h4>
+                <h4 class="timeline-title" data-lang="zh">英伟达上市</h4>
+                <p class="timeline-desc" data-lang="en">IPO at $12 per share, validating the market's belief in Jensen's
+                    vision for GPU computing.</p>
+                <p class="timeline-desc" data-lang="zh">每股12美元的IPO，验证了市场对黄仁勋GPU计算愿景的信心。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2006</div>
+                <h4 class="timeline-title" data-lang="en">CUDA Architecture Launch</h4>
+                <h4 class="timeline-title" data-lang="zh">CUDA架构发布</h4>
+                <p class="timeline-desc" data-lang="en">Introduced CUDA, a parallel computing platform that would later
+                    become the foundation for AI and deep learning.</p>
+                <p class="timeline-desc" data-lang="zh">推出CUDA，这一并行计算平台后来成为AI和深度学习的基础。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2024</div>
+                <h4 class="timeline-title" data-lang="en">NVIDIA Reaches $2 Trillion Valuation</h4>
+                <h4 class="timeline-title" data-lang="zh">英伟达市值突破2万亿美元</h4>
+                <p class="timeline-desc" data-lang="en">Became one of the world's most valuable companies, cementing
+                    Jensen's legacy as the architect of the AI chip era.</p>
+                <p class="timeline-desc" data-lang="zh">成为全球最有价值的公司之一，奠定了黄仁勋作为AI芯片时代架构师的传奇地位。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy">
+        <div class="philosophy-content">
+            <div class="section-label" data-lang="en">Philosophy</div>
+            <div class="section-label" data-lang="zh">人生信条</div>
+            <blockquote class="quote" data-lang="en">
+                I was born for this moment. The whole world is going through a transformation.
+                And this transformation, every company, every industry will be transformed.
+                And this is the iPhone moment for AI.
+            </blockquote>
+            <blockquote class="quote" data-lang="zh">
+                我为这一刻而生。整个世界正在经历一场变革。
+                这场变革中，每一家公司、每一个行业都将被改变。
+                这是AI的iPhone时刻。
+            </blockquote>
+            <p class="quote-author" data-lang="en">Jensen Huang, 2024</p>
+            <p class="quote-author" data-lang="zh">黄仁勋，2024年</p>
+        </div>
+    </section>
+
+    <section id="vision">
+        <div class="section-header">
+            <div class="section-label" data-lang="en">Vision</div>
+            <div class="section-label" data-lang="zh">未来愿景</div>
+            <h2 class="section-title" data-lang="en">The Future We're Building</h2>
+            <h2 class="section-title" data-lang="zh">我们正在构建的未来</h2>
+        </div>
+        <div class="visions">
+            <div class="vision-card">
+                <div class="vision-icon">&#9680;</div>
+                <h4 class="vision-title" data-lang="en">AI for Everyone</h4>
+                <h4 class="vision-title" data-lang="zh">AI普惠</h4>
+                <p class="vision-desc" data-lang="en">Democratizing artificial intelligence by making powerful computing
+                    accessible to researchers, developers, and creators worldwide.</p>
+                <p class="vision-desc" data-lang="zh">通过让强大的计算能力触手可及，将人工智能民主化，惠及全球的研究人员、开发者和创作者。</p>
+            </div>
+            <div class="vision-card">
+                <div class="vision-icon">&#9632;</div>
+                <h4 class="vision-title" data-lang="en">Omniverse Platform</h4>
+                <h4 class="vision-title" data-lang="zh">Omniverse平台</h4>
+                <p class="vision-desc" data-lang="en">Creating a shared virtual world where humans, robots, and AI can
+                    collaborate, simulate, and innovate together in real-time.</p>
+                <p class="vision-desc" data-lang="zh">创建一个共享的虚拟世界，人类、机器人和AI可以在其中实时协作、模拟和创新。</p>
+            </div>
+            <div class="vision-card">
+                <div class="vision-icon">&#9670;</div>
+                <h4 class="vision-title" data-lang="en">Sustainable Computing</h4>
+                <h4 class="vision-title" data-lang="zh">可持续计算</h4>
+                <p class="vision-desc" data-lang="en">Pioneering energy-efficient computing solutions that address
+                    climate change while advancing the boundaries of what's possible.</p>
+                <p class="vision-desc" data-lang="zh">开创节能计算解决方案，在突破可能边界的同时应对气候变化。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-logo">Jensen<span>.</span></div>
+        <div class="footer-links">
+            <a href="https://www.nvidia.com" target="_blank" data-lang="en">NVIDIA</a><a href="https://www.nvidia.com"
+                target="_blank" data-lang="zh">英伟达</a>
+            <a href="https://www.linkedin.com/in/jenhuang/" target="_blank" data-lang="en">LinkedIn</a><a
+                href="https://www.linkedin.com/in/jenhuang/" target="_blank" data-lang="zh">领英</a>
+            <a href="https://twitter.com/jensen_huang" target="_blank">X (Twitter)</a>
+        </div>
+        <p class="footer-copy" data-lang="en">This is a fan-made personal website. Not affiliated with NVIDIA
+            Corporation.</p>
+        <p class="footer-copy" data-lang="zh">这是一个粉丝制作的个人网站，与英伟达公司无关联。</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        document.querySelectorAll('.vision-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        const visionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.vision-card').forEach(card => {
+            visionObserver.observe(card);
+        });
+
+        const langButtons = document.querySelectorAll('.lang-btn');
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetLang = btn.dataset.targetLang;
+
+                langButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                if (targetLang === 'zh') {
+                    document.body.classList.add('lang-zh');
+                } else {
+                    document.body.classList.remove('lang-zh');
+                }
+
+                localStorage.setItem('preferredLang', targetLang);
+            });
+        });
+
+        const savedLang = localStorage.getItem('preferredLang');
+        if (savedLang === 'zh') {
+            document.body.classList.add('lang-zh');
+            langButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.targetLang === 'zh');
+            });
+        }
+    </script>
+</body>
+
+</html>
